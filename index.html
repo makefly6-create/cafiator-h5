@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>啡行咖 CAFIATOR - 航空主题咖啡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-deep: #0B1929;
+      --gold: #D4AF37;
+      --gold-light: #F5D77A;
+      --text: #fff;
+      --text-muted: rgba(255,255,255,0.6);
+      --glass: rgba(255,255,255,0.08);
+      --border: rgba(212,175,55,0.2);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+    
+    /* 顶部导航 */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: rgba(11,25,41,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-cn { font-size: 18px; font-weight: 700; }
+    .brand-en { font-size: 10px; color: var(--gold); letter-spacing: 2px; }
+    
+    .points-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 20px;
+    }
+    
+    .points-value { font-size: 18px; font-weight: 700; color: var(--gold); }
+    .points-label { font-size: 12px; color: var(--text-muted); }
+    
+    /* Hero */
+    .hero {
+      padding: 100px 20px 40px;
+      position: relative;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%);
+      filter: blur(60px);
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 20px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    
+    .hero-title span {
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    
+    .hero-btns { display: flex; gap: 12px; }
+    
+    .btn-primary {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      border-radius: 25px;
+      color: #0B1929;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+    }
+    
+    .btn-secondary {
+      padding: 14px 28px;
+      background: transparent;
+      border: 2px solid var(--gold);
+      border-radius: 25px;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    /* 快捷入口 */
+    .quick-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 24px 16px;
+      margin: 0 16px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    
+    .nav-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    
+    .nav-item span:last-child {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    
+    /* 区块标题 */
+    .section {
+      padding: 0 16px;
+      margin-bottom: 24px;
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .section-more {
+      font-size: 12px;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    
+    /* 商品横向滚动 */
+    .products-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 12px;
+      padding: 0 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .products-scroll::-webkit-scrollbar { display: none; }
+    
+    .product-card {
+      flex-shrink: 0;
+      width: 150px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(212,175,55,0.2);
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(30,50,80,0.5) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      position: relative;
+    }
+    
+    .product-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 10px;
+      background: rgba(212,175,55,0.2);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 10px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    
+    .product-info {
+      padding: 12px;
+    }
+    
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .product-add {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0B1929;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    
+    /* 商品网格 */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+    }
+    
+    /* 特色 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: var(--glass);
+      border: 1px solid rgba(212,175,55,0.1);
+      border-radius: 12px;
+    }
+    
+    .feature-icon { font-size: 22px; }
+    .feature-text { font-size: 13px; font-weight: 600; }
+    
+    /* 故事入口 */
+    .story-banner {
+      margin: 0 16px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(11,25,41,0.8) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .story-title {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    
+    .story-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    .story-arrow { font-size: 24px; color: var(--gold); opacity: 0.5; }
+    
+    /* 底部TabBar */
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      background: rgba(11,25,41,0.98);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+    }
+    
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    
+    .tab-item.active { opacity: 1; }
+    .tab-item.active .tab-icon { color: var(--gold); }
+    
+    .tab-icon { font-size: 22px; }
+    .tab-label { font-size: 10px; }
+    
+    /* 页面切换 */
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    /* 商品详情弹窗 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+    
+    .modal.show { display: flex; }
+    
+    .modal-content {
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      background: var(--bg-deep);
+      border-radius: 24px 24px 0 0;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    
+    .modal-image {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(30,50,80,0.5) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+      position: relative;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .modal-info { padding: 24px; }
+    
+    .modal-price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .modal-price {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .modal-points {
+      padding: 4px 12px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 12px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .modal-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    
+    .spec-item {
+      padding: 12px;
+      background: var(--glass);
+      border-radius: 10px;
+    }
+    
+    .spec-label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .spec-value { font-size: 14px; font-weight: 600; }
+    
+    .quantity-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .quantity-label { font-size: 14px; font-weight: 600; }
+    
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--glass);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    
+    .qty-num { font-size: 20px; font-weight: 700; min-width: 30px; text-align: center; }
+    
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .modal-action {
+      flex: 1;
+      padding: 16px;
+      border-radius: 25px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .modal-action.secondary {
+      background: var(--glass);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    
+    .modal-action.primary {
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      color: #0B1929;
+    }
+    
+    /* 购物车页面 */
+    .cart-page { padding: 80px 16px 100px; }
+    
+    .cart-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 100px 0;
+    }
+    
+    .cart-empty-icon { font-size: 80px; opacity: 0.3; margin-bottom: 20px; }
+    .cart-empty-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .cart-empty-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 30px; }
+    
+    .cart-item {
+      display: flex;
+      padding: 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(30,50,80,0.3) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .cart-item-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      background: rgba(212,175,55,0.15);
+      border-radius: 6px;
+      color: var(--gold-light);
+      font-size: 10px;
+      margin-bottom: 8px;
+    }
+    
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .cart-item-price {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .cart-item-remove {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 24px;
+      height: 24px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    
+    .cart-footer {
+      position: fixed;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      padding: 16px 20px;
+      background: rgba(11,25,41,0.98);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .cart-total { display: flex; flex-direction: column; }
+    .cart-total-price { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, #D4AF37, #F5D77A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .cart-total-points { font-size: 11px; color: var(--text-muted); }
+    
+    .checkout-btn {
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      border-radius: 25px;
+      color: #0B1929;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+    }
+    
+    /* 我的页面 */
+    .profile-page { padding: 80px 16px 100px; }
+    
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 20px;
+    }
+    
+    .user-info { display: flex; align-items: center; gap: 16px; }
+    
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #D4AF37, #F5D77A);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #0B1929;
+    }
+    
+    .user-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .user-level {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 12px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    
+    .profile-points {
+      padding: 16px 24px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 16px;
+      text-align: center;
+    }
+    
+    .profile-points-num { font-size: 28px; font-weight: 700; color: var(--gold); }
+    .profile-points-label { font-size: 11px; color: var(--text-muted); }
+    
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 700; }
+    .stat-label { font-size: 11px; color: var(--text-muted); }
+    
+    .menu-list {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+    }
+    
+    .menu-item:last-child { border-bottom: none; }
+    
+    .menu-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(212,175,55,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-right: 14px;
+    }
+    
+    .menu-content { flex: 1; }
+    .menu-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .menu-sub { font-size: 11px; color: var(--text-muted); }
+    .menu-arrow { color: var(--text-muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo">✈</div>
+      <div class="brand-text">
+        <span class="brand-cn">啡行咖</span>
+        <span class="brand-en">CAFIATOR</span>
+      </div>
+    </div>
+    <div class="points-box">
+      <span class="points-value" id="navPoints">0</span>
+      <span class="points-label">积分</span>
+    </div>
+  </header>
+
+  <!-- 首页 -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <span class="hero-badge">为航空爱好者而生</span>
+      <h1 class="hero-title">每一杯咖啡<br><span>都是云端的味道</span></h1>
+      <p class="hero-desc">源自精选产地，融合飞行灵感。专为航空爱好者打造的精品咖啡</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="switchTab('products')">探索产品</a>
+        <a href="#" class="btn-secondary">了解故事</a>
+      </div>
+    </div>
+
+    <div class="quick-nav">
+      <div class="nav-item" onclick="switchTab('products')">
+        <div class="nav-icon">☕</div>
+        <span>全部商品</span>
+      </div>
+      <div class="nav-item" onclick="switchTab('profile')">
+        <div class="nav-icon">🎁</div>
+        <span>积分商城</span>
+      </div>
+      <div class="nav-item" onclick="switchTab('orders')">
+        <div class="nav-icon">📦</div>
+        <span>我的订单</span>
+      </div>
+      <div class="nav-item" onclick="switchTab('profile')">
+        <div class="nav-icon">👤</div>
+        <span>个人中心</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">云端精选</h2>
+        <span class="section-more" onclick="switchTab('products')">查看全部 ></span>
+      </div>
+    </div>
+    <div class="products-scroll" id="homeProducts"></div>
+
+    <div class="section" style="margin-top: 32px;">
+      <div class="section-header">
+        <h2 class="section-title">我们的承诺</h2>
+      </div>
+    </div>
+    <div class="section">
+      <div class="features-grid">
+        <div class="feature-item"><span class="feature-icon">🌍</span><span class="feature-text">全球精选产地</span></div>
+        <div class="feature-item"><span class="feature-icon">☕</span><span class="feature-text">阿拉比卡豆</span></div>
+        <div class="feature-item"><span class="feature-icon">🎯</span><span class="feature-text">精准烘焙</span></div>
+        <div class="feature-item"><span class="feature-icon">✈</span><span class="feature-text">航空灵感</span></div>
+      </div>
+    </div>
+
+    <div class="story-banner" style="margin-top: 24px; margin-bottom: 24px;">
+      <div>
+        <span class="story-title">为飞行而生</span>
+        <p class="story-desc">每一位热爱航空的人<br>都能感受到云端的醇香</p>
+      </div>
+      <span class="story-arrow">→</span>
+    </div>
+  </div>
+
+  <!-- 商品页 -->
+  <div class="page" id="page-products">
+    <div class="section" style="padding-top: 80px;">
+      <h1 class="section-title" style="margin-bottom: 20px; font-size: 28px;">云端精选</h1>
+      <div id="productsGrid" class="products-grid"></div>
+    </div>
+  </div>
+
+  <!-- 购物车页 -->
+  <div class="page" id="page-cart">
+    <div class="cart-page">
+      <h1 class="section-title" style="margin-bottom: 20px; font-size: 28px;">购物车</h1>
+      <div id="cartList"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="cart-total">
+        <span class="cart-total-price" id="cartTotal">¥0</span>
+        <span class="cart-total-points" id="cartPoints">+0积分</span>
+      </div>
+      <div class="checkout-btn" onclick="checkout()">去结算</div>
+    </div>
+  </div>
+
+  <!-- 订单页 -->
+  <div class="page" id="page-orders">
+    <div class="section" style="padding-top: 80px;">
+      <h1 class="section-title" style="margin-bottom: 20px; font-size: 28px;">我的订单</h1>
+      <div class="cart-empty">
+        <span class="cart-empty-icon">📦</span>
+        <span class="cart-empty-title">暂无订单</span>
+        <span class="cart-empty-desc">快去下单心仪的咖啡吧</span>
+        <a href="#" class="btn-primary" onclick="switchTab('products')">去选购</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我的页 -->
+  <div class="page" id="page-profile">
+    <div class="profile-page">
+      <div class="profile-header">
+        <div class="user-info">
+          <div class="user-avatar">✈</div>
+          <div>
+            <div class="user-name">飞行旅客</div>
+            <span class="user-level">飞行旅客</span>
+          </div>
+        </div>
+        <div class="profile-points">
+          <div class="profile-points-num" id="profilePoints">0</div>
+          <div class="profile-points-label">积分</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">待付款</div></div>
+        <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">待发货</div></div>
+        <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">待收货</div></div>
+        <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">待评价</div></div>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-icon">💰</div><div class="menu-content"><div class="menu-title">我的积分</div><div class="menu-sub">查看积分明细</div></div><span class="menu-arrow">></span></div>
+        <div class="menu-item" onclick="switchTab('orders')"><div class="menu-icon">📦</div><div class="menu-content"><div class="menu-title">我的订单</div><div class="menu-sub">全部订单</div></div><span class="menu-arrow">></span></div>
+        <div class="menu-item"><div class="menu-icon">🎁</div><div class="menu-content"><div class="menu-title">我的收藏</div><div class="menu-sub">收藏的商品</div></div><span class="menu-arrow">></span></div>
+        <div class="menu-item"><div class="menu-icon">📍</div><div class="menu-content"><div class="menu-title">收货地址</div><div class="menu-sub">管理收货地址</div></div><span class="menu-arrow">></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 商品详情弹窗 -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-image">
+        <span id="modalEmoji">☕</span>
+        <div class="modal-close" onclick="closeModal()">×</div>
+        <span class="product-tag" id="modalTag" style="position: absolute; top: 16px; left: 16px;">深烘</span>
+      </div>
+      <div class="modal-info">
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice">¥128</span>
+          <span class="modal-points" id="modalPoints">+128积分</span>
+        </div>
+        <h3 class="modal-name" id="modalName">机长珍藏 · 深度烘焙</h3>
+        <p class="modal-desc" id="modalDesc">浓郁醇厚，带有焦糖和烟熏的余韵，如同驾驶舱内的深沉与从容。</p>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">产地</span><span class="spec-value" id="modalOrigin">埃塞俄比亚</span></div>
+          <div class="spec-item"><span class="spec-label">烘焙度</span><span class="spec-value" id="modalRoast">深度烘焙</span></div>
+          <div class="spec-item"><span class="spec-label">处理方式</span><span class="spec-value" id="modalProcess">水洗处理</span></div>
+          <div class="spec-item"><span class="spec-label">海拔</span><span class="spec-value" id="modalAltitude">1800-2200m</span></div>
+        </div>
+        <div class="quantity-row">
+          <span class="quantity-label">购买数量</span>
+          <div class="quantity-controls">
+            <div class="qty-btn" onclick="changeQty(-1)">−</div>
+            <span class="qty-num" id="modalQty">1</span>
+            <div class="qty-btn" onclick="changeQty(1)">+</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <div class="modal-action secondary" onclick="addToCartDirect()">加入购物车</div>
+        <div class="modal-action primary" onclick="buyNow()">立即购买</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部TabBar -->
+  <nav class="tabbar">
+    <div class="tab-item active" data-tab="home" onclick="switchTab('home')">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">首页</span>
+    </div>
+    <div class="tab-item" data-tab="products" onclick="switchTab('products')">
+      <span class="tab-icon">☕</span>
+      <span class="tab-label">商品</span>
+    </div>
+    <div class="tab-item" data-tab="cart" onclick="switchTab('cart')">
+      <span class="tab-icon">🛒</span>
+      <span class="tab-label">购物车</span>
+    </div>
+    <div class="tab-item" data-tab="orders" onclick="switchTab('orders')">
+      <span class="tab-icon">📦</span>
+      <span class="tab-label">订单</span>
+    </div>
+    <div class="tab-item" data-tab="profile" onclick="switchTab('profile')">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">我的</span>
+    </div>
+  </nav>
+
+  <script>
+    // 商品数据
+    const products = [
+      { id: 1, name: '机长珍藏 · 深度烘焙', price: 128, points: 128, tag: '深烘 · 经典', desc: '浓郁醇厚，带有焦糖和烟熏的余韵，如同驾驶舱内的深沉与从容。', origin: '埃塞俄比亚', roast: '深度烘焙', process: '水洗处理', altitude: '1800-2200m' },
+      { id: 2, name: '塔台特调 · 中度烘焙', price: 118, points: 118, tag: '中烘 · 均衡', desc: '均衡优雅，柑橘与坚果的完美平衡，灵感来自塔台指挥的精准与冷静。', origin: '哥伦比亚', roast: '中度烘焙', process: '日晒处理', altitude: '1600-2000m' },
+      { id: 3, name: '巡航配方 · 轻度烘焙', price: 138, points: 138, tag: '浅烘 · 清新', desc: '清新果香，带有蓝莓和花香，如同在云端巡航的轻盈与自由。', origin: '肯尼亚', roast: '轻度烘焙', process: '水洗处理', altitude: '1500-2000m' },
+      { id: 4, name: '加油时刻 · 浓缩拼配', price: 148, points: 148, tag: '深烘 · 浓郁', desc: '浓郁强烈，黑巧克力和香料的完美融合，为每一次顺利飞行加油。', origin: '巴西', roast: '深度烘焙', process: '日晒处理', altitude: '1000-1500m' },
+      { id: 5, name: '私人订制 · 飞行徽章套装', price: 528, points: 528, tag: '套装', desc: '专属订制礼盒，含4款精选咖啡豆+定制徽章，献给热爱飞行的你。', origin: '全球精选', roast: '混合烘焙', process: '多种处理', altitude: '多种海拔' },
+      { id: 6, name: '初航体验 · 尝鲜套装', price: 268, points: 268, tag: '浅烘 · 果香', desc: '精选6款小包装，涵盖所有风味，踏上你的咖啡飞行之旅。', origin: '全球精选', roast: '混合烘焙', process: '多种处理', altitude: '多种海拔' }
+    ];
+
+    let cart = [];
+    let currentProduct = null;
+    let modalQty = 1;
+
+    // 渲染商品
+    function renderProducts() {
+      const html = products.map(p => `
+        <div class="product-card" onclick="openProduct(${p.id})">
+          <div class="product-image">
+            <span>☕</span>
+            <span class="product-tag">${p.tag}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-bottom">
+              <span class="product-price">¥${p.price}</span>
+              <div class="product-add" onclick="event.stopPropagation(); quickAdd(${p.id})">+</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      document.getElementById('homeProducts').innerHTML = html;
+      document.getElementById('productsGrid').innerHTML = html;
+    }
+
+    // 打开商品详情
+    function openProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentProduct = p;
+      modalQty = 1;
+      
+      document.getElementById('modalEmoji').textContent = '☕';
+      document.getElementById('modalTag').textContent = p.tag;
+      document.getElementById('modalPrice').textContent = `¥${p.price}`;
+      document.getElementById('modalPoints').textContent = `+${p.points}积分`;
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalOrigin').textContent = p.origin;
+      document.getElementById('modalRoast').textContent = p.roast;
+      document.getElementById('modalProcess').textContent = p.process;
+      document.getElementById('modalAltitude').textContent = p.altitude;
+      document.getElementById('modalQty').textContent = modalQty;
+      
+      document.getElementById('productModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('show');
+    }
+
+    function changeQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modalQty').textContent = modalQty;
+    }
+
+    // 购物车
+    function quickAdd(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      
+      const exist = cart.find(x => x.id === id);
+      if (exist) exist.quantity++;
+      else cart.push({ ...p, quantity: 1 });
+      
+      updateCart();
+      showToast('已加入购物车');
+    }
+
+    function addToCartDirect() {
+      if (!currentProduct) return;
+      
+      const exist = cart.find(x => x.id === currentProduct.id);
+      if (exist) exist.quantity += modalQty;
+      else cart.push({ ...currentProduct, quantity: modalQty });
+      
+      updateCart();
+      closeModal();
+      showToast('已加入购物车');
+    }
+
+    function buyNow() {
+      addToCartDirect();
+      switchTab('cart');
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(x => x.id !== id);
+      updateCart();
+    }
+
+    function changeCartQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) removeFromCart(id);
+      else updateCart();
+    }
+
+    function updateCart() {
+      const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      const points = cart.reduce((s, i) => s + i.points * i.quantity, 0);
+      
+      document.getElementById('navPoints').textContent = points;
+      document.getElementById('profilePoints').textContent = points;
+      document.getElementById('cartTotal').textContent = `¥${total}`;
+      document.getElementById('cartPoints').textContent = `+${points}积分`;
+      
+      const footer = document.getElementById('cartFooter');
+      footer.style.display = cart.length > 0 ? 'flex' : 'none';
+      
+      if (cart.length === 0) {
+        document.getElementById('cartList').innerHTML = `
+          <div class="cart-empty">
+            <span class="cart-empty-icon">🛒</span>
+            <span class="cart-empty-title">购物车是空的</span>
+            <span class="cart-empty-desc">快去挑选心仪的咖啡吧</span>
+            <a href="#" class="btn-primary" onclick="switchTab('products')">去选购</a>
+          </div>
+        `;
+      } else {
+        document.getElementById('cartList').innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-image"><span>☕</span></div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <span class="cart-item-tag">${item.tag}</span>
+              <div class="cart-item-bottom">
+                <span class="cart-item-price">¥${item.price}</span>
+                <div class="cart-item-controls">
+                  <div class="qty-btn" onclick="changeCartQty(${item.id}, -1)">−</div>
+                  <span class="qty-num">${item.quantity}</span>
+                  <div class="qty-btn" onclick="changeCartQty(${item.id}, 1)">+</div>
+                </div>
+              </div>
+            </div>
+            <div class="cart-item-remove" onclick="removeFromCart(${item.id})">×</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      alert(`订单总计：¥${total}\\n感谢您的购买！✈`);
+      cart = [];
+      updateCart();
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 24px;background:rgba(0,0,0,0.8);color:#fff;border-radius:8px;font-size:14px;z-index:1000;';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 1500);
+    }
+
+    // Tab切换
+    function switchTab(tab) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${tab}`).classList.add('active');
+      
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      document.querySelector(`.tab-item[data-tab="${tab}"]`)?.classList.add('active');
+      
+      if (tab === 'cart') updateCart();
+    }
+
+    // 初始化
+    renderProducts();
+  </script>
+</body>
+</html>
